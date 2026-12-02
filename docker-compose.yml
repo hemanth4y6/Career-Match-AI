@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: careermatch
+      POSTGRES_PASSWORD: careermatch
+      POSTGRES_DB: careermatch
+    ports: ["5432:5432"]
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/2_seed.sql
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
+
