@@ -27,4 +27,3 @@ SELECT j.id,s.id,v.weight,v.required FROM (VALUES
 JOIN jobs j ON j.title=v.title
 JOIN skills s ON s.name=v.skill
 ON CONFLICT (job_id,skill_id) DO NOTHING;
-

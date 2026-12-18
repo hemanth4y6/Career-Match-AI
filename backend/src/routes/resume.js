@@ -16,7 +16,7 @@ r.use(requireAuth);
 r.post("/preview", upload.single("resume"), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: "Attach a PDF, DOCX or TXT file (max 5 MB)." });
   const analysis = await analyzeResume(req.file.originalname, req.file.buffer);
-  res.json({ filename: req.file.originalname, file_size: req.file.size, skills: analysis.skills, profile: analysis.profile, preview: analysis.text.slice(0, 6000) });
+  res.json({ filename: req.file.originalname, file_size: req.file.size, skills: analysis.skills, technical_skills: analysis.technical_skills, soft_skills: analysis.soft_skills, profile: analysis.profile, preview: analysis.text.slice(0, 6000) });
 });
 
 r.post("/", upload.single("resume"), async (req, res) => {
@@ -72,4 +72,3 @@ r.get("/current", async (req, res) => {
 });
 
 export default r;
-

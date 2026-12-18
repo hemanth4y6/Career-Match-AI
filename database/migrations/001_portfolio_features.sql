@@ -164,4 +164,3 @@ SELECT s.id,r.title,r.url,r.kind FROM (VALUES
 ) AS r(skill,title,url,kind)
 JOIN skills s ON s.name=r.skill
 ON CONFLICT DO NOTHING;
-

@@ -54,4 +54,3 @@ def analyze(body: ResumeIn):
 @app.post("/match")
 def match(body: MatchIn):
     return match_jobs(body.user_skills, [j.model_dump() for j in body.jobs], body.resume_text)
-

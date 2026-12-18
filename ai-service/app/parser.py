@@ -101,4 +101,3 @@ def extract_profile(text: str) -> dict:
         "experience": section("experience"),
         "certifications": section("certifications"),
     }
-

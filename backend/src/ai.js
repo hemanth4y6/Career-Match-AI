@@ -16,4 +16,3 @@ async function post(path, body) {
 export const analyzeResume = (filename, buffer) =>
   post("/analyze-resume", { filename, content_b64: buffer.toString("base64") });
 export const matchJobs = (payload) => post("/match", payload);
-

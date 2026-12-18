@@ -135,4 +135,3 @@ def match_jobs(user_skills: list[str], jobs: list[dict], resume_text: str = "") 
         })
     results.sort(key=lambda result: (-result["score"], -result["similarity"]))
     return results
-

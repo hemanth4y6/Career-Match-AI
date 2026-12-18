@@ -7,7 +7,7 @@ import { rateLimit } from "express-rate-limit";
 import auth from "./routes/auth.js";
 import resume from "./routes/resume.js";
 import jobs from "./routes/jobs.js";
-import applications from "./routes/applications.js";
+import opportunities from "./routes/opportunities.js";
 import profile from "./routes/profile.js";
 
 const app = express();
@@ -31,8 +31,8 @@ app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: "draf
 app.get("/api/health", (_q, res) => res.json({ ok: true }));
 app.use("/api/auth", auth);
 app.use("/api/resume", resume);
-app.use("/api/jobs", jobs);
-app.use("/api/applications", applications);
+app.use("/api/career-roles", jobs);
+app.use("/api/opportunities", opportunities);
 app.use("/api/profile", profile);
 
 app.use((err, _req, res, _next) => {
@@ -42,4 +42,3 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(process.env.PORT || 4000, () => console.log("API on :" + (process.env.PORT || 4000)));
-

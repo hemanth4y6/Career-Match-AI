@@ -66,4 +66,3 @@ TAXONOMY = {
 }
 
 SOFT_SKILLS = {"Communication", "Leadership", "Teamwork", "Problem Solving"}
-

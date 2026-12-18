@@ -101,4 +101,3 @@ CREATE TABLE learning_resources (
 );
 CREATE INDEX idx_learning_resources_skill ON learning_resources(skill_id);
 CREATE UNIQUE INDEX idx_learning_resources_skill_title ON learning_resources(skill_id,title);
-

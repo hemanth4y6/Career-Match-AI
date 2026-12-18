@@ -28,4 +28,3 @@ SELECT j.id, s.id, v.w FROM (VALUES
  ('Data Analyst Intern','SQL',3),('Data Analyst Intern','Python',3),('Data Analyst Intern','Pandas',2),('Data Analyst Intern','NumPy',1)
 ) AS v(title, skill, w)
 JOIN jobs j ON j.title = v.title JOIN skills s ON s.name = v.skill;
-

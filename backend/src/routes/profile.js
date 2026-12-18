@@ -33,4 +33,3 @@ r.patch("/", async (req, res) => {
 });
 
 export default r;
-

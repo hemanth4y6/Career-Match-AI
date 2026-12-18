@@ -89,4 +89,3 @@ def test_docx_tables_are_included_in_resume_text():
     buffer = io.BytesIO()
     document.save(buffer)
     assert "Python | Data analysis" in extract_text("resume.docx", buffer.getvalue())
-

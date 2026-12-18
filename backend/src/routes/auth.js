@@ -39,4 +39,3 @@ r.post("/login", authLimiter, async (req, res) => {
 });
 
 export default r;
-
