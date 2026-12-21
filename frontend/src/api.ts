@@ -11,6 +11,14 @@ let token = localStorage.getItem("token") || "";
 export const setToken = (t: string) => { token = t; t ? localStorage.setItem("token", t) : localStorage.removeItem("token"); };
 export const hasToken = () => !!token;
 
+export class ApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = { Authorization: `Bearer ${token}`, ...(init.headers as any) };
   if (init.body && !(init.body instanceof FormData)) headers["Content-Type"] = "application/json";
@@ -21,7 +29,7 @@ async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new Error("Cannot reach the API. Start the backend on port 4000.");
   }
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || "Request failed");
+  if (!r.ok) throw new ApiError(data.error || "Request failed", r.status);
   return data;
 }
 

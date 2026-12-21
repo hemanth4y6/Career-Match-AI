@@ -4,7 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch-path=src src/index.js",
-    "start": "node src/index.js"
+    "dev:once": "node src/index.js",
+    "start": "node src/index.js",
+    "db:status": "node scripts/db-status.js",
+    "db:backup": "node scripts/db-backup.js",
+    "db:restore": "node scripts/db-restore.js",
+    "db:backup:postgres": "node scripts/db-backup-postgres.js",
+    "db:restore:postgres": "node scripts/db-restore-postgres.js",
+    "db:migrate-to-postgres": "node scripts/migrate-pglite-to-postgres.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.15",

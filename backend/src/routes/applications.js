@@ -39,13 +39,24 @@ r.patch("/:id", async (req, res) => {
   const interviewAt = req.body.interview_at === undefined ? undefined : req.body.interview_at || null;
   if (interviewAt && Number.isNaN(Date.parse(interviewAt))) return res.status(400).json({ error: "Enter a valid interview date." });
   const { rows } = await query(
-    `UPDATE applications SET status=$1,
-      applied_at=CASE WHEN $1='applied' THEN COALESCE(applied_at,now()) WHEN $1='saved' THEN NULL ELSE applied_at END,
+    `UPDATE applications SET status=$1::varchar,
+      applied_at=CASE WHEN $1::varchar='applied'::varchar THEN COALESCE(applied_at,now())
+                      WHEN $1::varchar='saved'::varchar THEN NULL ELSE applied_at END,
       notes=COALESCE($2,notes),interview_at=COALESCE($3,interview_at)
      WHERE id=$4 AND user_id=$5 RETURNING *`,
     [status, notes ?? null, interviewAt ?? null, req.params.id, req.user.id]
   );
   res.json(rows[0]);
+});
+
+r.delete("/:id", async (req, res) => {
+  if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: "Application ID must be a number." });
+  const result = await query(
+    "DELETE FROM applications WHERE id=$1 AND user_id=$2 RETURNING id",
+    [req.params.id, req.user.id]
+  );
+  if (!result.rows.length) return res.status(404).json({ error: "Application not found." });
+  res.status(204).end();
 });
 
 export default r;

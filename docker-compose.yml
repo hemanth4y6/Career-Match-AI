@@ -2,10 +2,15 @@ services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_USER: careermatch
-      POSTGRES_PASSWORD: careermatch
-      POSTGRES_DB: careermatch
+      POSTGRES_USER: ${POSTGRES_USER:-careermatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-careermatch}
+      POSTGRES_DB: ${POSTGRES_DB:-careermatch}
     ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-careermatch} -d ${POSTGRES_DB:-careermatch}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     volumes:
       - ./database/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql
       - ./database/seed.sql:/docker-entrypoint-initdb.d/2_seed.sql

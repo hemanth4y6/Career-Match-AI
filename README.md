@@ -8,7 +8,7 @@ The app centers on Career Match, where a user selects a career role and reviews 
 
 ## Run locally
 
-The backend uses embedded PGlite by default; Docker is optional. To use PostgreSQL instead, start the database with Docker Compose before starting the backend. Versioned SQL migrations upgrade existing databases and preserve their records.
+The backend uses embedded PGlite by default. Set `DB_MODE=postgres` to use PostgreSQL. The backend never silently switches database engines.
 
 Open three terminals in the project root.
 
@@ -38,6 +38,46 @@ npm run dev
 ```
 
 Open `http://localhost:5173`. The first semantic match may download the `all-MiniLM-L6-v2` model. If the model package or download is unavailable, matching falls back to local TF-IDF similarity. Scanned PDF OCR is optional and requires the Tesseract executable in addition to the Python `pytesseract` package.
+
+## Database modes and startup safety
+
+`backend/.env.example` documents the available settings:
+
+- `DB_MODE=pglite` uses `PGLITE_DATA_DIR`, defaulting to `backend/data/pglite-live`.
+- `DB_MODE=postgres` requires `DATABASE_URL`.
+- `PORT` defaults to `4000`.
+- `POSTGRES_POOL_MAX` and `POSTGRES_IDLE_TIMEOUT_MS` configure the PostgreSQL pool.
+
+The backend checks the port before opening a database. A PGlite lock directory prevents two processes from opening the same database. A duplicate backend exits with a clear error. Normal SIGINT/SIGTERM shutdown closes the database and releases the lock. After an unexpected termination, the next startup detects and removes only a stale lock.
+
+Never run two backend processes against the same PGlite directory.
+
+To start the backend:
+
+```powershell
+cd backend
+npm run dev:once
+```
+
+Press Ctrl+C in the backend terminal to stop it gracefully. On Windows, `process.kill(..., "SIGTERM")` is forceful and does not run Node's SIGTERM handler; use Ctrl+C instead. On POSIX systems, SIGTERM is handled by the backend.
+
+## Database commands
+
+```powershell
+cd backend
+npm run db:status
+npm run db:backup
+npm run db:restore -- --backup=pglite-live-....tar --target=backend/data/pglite-live-restored-... --confirm=RESTORE
+npm run db:backup:postgres
+npm run db:restore:postgres -- --backup=postgres-...dump --target-db=careermatch_restore --confirm=RESTORE
+npm run db:migrate-to-postgres -- --source=backend/data/pglite-live-recovery-20261220 --confirm=MIGRATE
+```
+
+PGlite backup uses PGlite's supported `dumpDataDir("none")` export and verifies the resulting `.tar` by loading it into a separate temporary database. Restore creates a separate restored directory and never overwrites `pglite-live`. Set `PGLITE_DATA_DIR` to the reported restored directory before starting the backend.
+
+PostgreSQL backup uses `pg_dump` custom format and verifies it with `pg_restore --list`. PostgreSQL restore creates a new database and never overwrites an existing database.
+
+For recovery details and PostgreSQL migration, see [database/POSTGRESQL_MIGRATION.md](database/POSTGRESQL_MIGRATION.md).
 
 ### macOS / Linux
 
