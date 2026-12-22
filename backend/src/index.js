@@ -11,7 +11,7 @@ import jobs from "./routes/jobs.js";
 import opportunities from "./routes/opportunities.js";
 import profile from "./routes/profile.js";
 import applications from "./routes/applications.js";
-import { closeDatabase, initializeDatabase } from "./db.js";
+import { closeDatabase, getDatabaseInfo, initializeDatabase, query } from "./db.js";
 
 const app = express();
 if (process.env.NODE_ENV === "production" && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32 || /^(change-me|dev-only)/i.test(process.env.JWT_SECRET))) {
@@ -31,7 +31,14 @@ app.use(cors({
 app.use(express.json({ limit: "1mb" }));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: "draft-7", legacyHeaders: false }));
 
-app.get("/api/health", (_q, res) => res.json({ ok: true }));
+app.get("/api/health", async (_q, res) => {
+  try {
+    await query("SELECT 1");
+    res.json({ ok: true, database: { connected: true, mode: getDatabaseInfo().mode } });
+  } catch (error) {
+    res.status(503).json({ ok: false, database: { connected: false }, error: error.message });
+  }
+});
 app.use("/api/auth", auth);
 app.use("/api/resume", resume);
 app.use("/api/career-roles", jobs);
@@ -115,7 +122,7 @@ async function start() {
   if (shutdownPromise) return;
 
   await new Promise((resolve, reject) => {
-    const listeningServer = app.listen(port, () => {
+    const listeningServer = app.listen(port, "127.0.0.1", () => {
       server = listeningServer;
       console.log(`API on :${port}`);
       resolve();

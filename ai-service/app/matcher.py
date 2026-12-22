@@ -1,4 +1,5 @@
 """Explainable matching with weighted skills, semantic similarity and experience fit."""
+import logging
 import math
 import re
 from collections import Counter
@@ -9,6 +10,7 @@ from .skills import TAXONOMY
 _WORD = re.compile(r"[a-z][a-z0-9+#.]{1,}")
 _STOP = set("the a an and or of to in for with on at by is are be as we you our your will this that from it".split())
 _MODEL_UNAVAILABLE = False
+logger = logging.getLogger("careermatch.ai")
 
 
 def _build_patterns():
@@ -70,9 +72,16 @@ def semantic_similarity(query: str, docs: list[str]) -> tuple[list[float], str]:
         model = _embedding_model()
         vectors = model.encode([query, *docs], normalize_embeddings=True)
         return [round(max(0.0, min(1.0, float(vectors[0] @ vector))), 4) for vector in vectors[1:]], "sentence-transformers"
-    except Exception:
+    except Exception as error:
+        logger.warning("Sentence Transformer model unavailable; using TF-IDF fallback: %s", error)
         _MODEL_UNAVAILABLE = True
         return tfidf_similarity(query, docs), "tf-idf-fallback"
+
+
+def semantic_model_status() -> str:
+    if _MODEL_UNAVAILABLE:
+        return "tf-idf-fallback"
+    return "loaded" if _embedding_model.cache_info().currsize else "not-loaded"
 
 
 def _experience_fit(resume_text: str, job: dict) -> float:

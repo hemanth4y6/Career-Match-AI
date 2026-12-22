@@ -3,7 +3,7 @@ import base64
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from app.matcher import extract_skills, match_jobs
+from app.matcher import extract_skills, match_jobs, semantic_model_status
 from app.parser import extract_profile, extract_text
 from app.skills import SOFT_SKILLS
 
@@ -37,7 +37,7 @@ class MatchIn(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "semantic_model": semantic_model_status()}
 
 
 @app.post("/analyze-resume")

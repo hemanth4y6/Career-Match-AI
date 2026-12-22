@@ -141,3 +141,11 @@ cd ..\ai-service
 ## Next steps
 
 Before presenting this as a finished production service, add API and browser integration tests, allow users to delete their accounts and resume data, evaluate the scoring formula against representative resumes, and configure a production deployment. Career-role profiles are comparison examples and are not live vacancies. The opportunity tracker requires users to enter roles and links manually; importing external opportunities can be added later.
+
+## Windows local development
+
+From the project root, run `start-dev.bat`. It checks the three ports and required dependencies, then opens a separate terminal for the frontend (5173), API (4000), and AI service (8000), and polls their health endpoints. Use `stop-dev.bat` to stop only the terminal process trees recorded by this launcher.
+
+The Windows launcher opens the existing database in `PGLITE_DATA_DIR` from `backend/.env`. Relative paths are resolved from the project root. If your data is outside the project, use its full path. The launcher refuses to create or replace a missing database. For a new installation, complete the manual setup above first. For an existing installation, confirm the path with `npm run db:status` in `backend` before starting.
+
+Run `node scripts/check-dev.mjs` to check the frontend, API database connection, Vite proxy and AI service. The semantic model loads on the first match. The launcher keeps its logs and process records in `%LOCALAPPDATA%\CareerMatchAI\careermatch-ai\launcher`.
