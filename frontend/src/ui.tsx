@@ -162,9 +162,9 @@ export function ScoreRing({ value, label = "Match score", size = "lg" }: { value
   return (
     <div className="relative inline-grid place-items-center">
       <svg className={dimensions} viewBox="0 0 80 80" role="img" aria-label={`${label} ${Math.round(bounded)}%`}>
-        <circle cx="40" cy="40" r={radius} fill="none" stroke="#ECE5D8" strokeWidth="8" />
-        <circle className="score-ring" cx="40" cy="40" r={radius} fill="none" stroke="#5368D9" strokeWidth="8" strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round" transform="rotate(-90 40 40)" />
-        <text x="40" y="45" textAnchor="middle" fill="#1A2230" fontSize={fontSize} fontWeight="700" className="font-tabular">{Math.round(bounded)}%</text>
+          <circle cx="40" cy="40" r={radius} fill="none" stroke="#46546B" strokeWidth="8" />
+          <circle className="score-ring" cx="40" cy="40" r={radius} fill="none" stroke="#ABB9FF" strokeWidth="8" strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round" transform="rotate(-90 40 40)" />
+          <text x="40" y="45" textAnchor="middle" fill="currentColor" fontSize={fontSize} fontWeight="700" className="font-tabular">{Math.round(bounded)}%</text>
       </svg>
     </div>
   );

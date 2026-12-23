@@ -37,7 +37,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The first semantic match may download the `all-MiniLM-L6-v2` model. If the model package or download is unavailable, matching falls back to local TF-IDF similarity. Scanned PDF OCR is optional and requires the Tesseract executable in addition to the Python `pytesseract` package.
+Open `http://localhost:5173`. The first semantic match may download the `all-MiniLM-L6-v2` model. If the model package or download is unavailable, matching falls back to local TF-IDF similarity. Scanned pages are read locally, including in PDFs that also contain selectable text. The parser uses Tesseract when installed. On Windows it can also use the built-in OCR language pack through Windows PowerShell. Check the extracted text and skills before saving, especially for blurry scans or unusual layouts.
 
 ## Database modes and startup safety
 

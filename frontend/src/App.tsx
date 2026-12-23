@@ -395,7 +395,7 @@ function HomePage({ profile, onProfileLoaded }: { profile: Profile | null; onPro
               {hasResume && topRec ? (
                 <div className="flex flex-col items-center justify-center rounded-[1.75rem] bg-rail p-7 text-center text-white shadow-editorial">
                   <ScoreRing value={topScore} label="Top role fit" />
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/45">Top role fit</p>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Top role fit</p>
                   <p className="mt-2 font-display text-xl font-semibold">{topRec.job.title}</p>
                   <Link to="/career-match" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-indigoSoft">
                     See score breakdown
@@ -763,7 +763,7 @@ function CareerMatchPage() {
                   </div>
                   <div className="shrink-0 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
                     <ScoreRing value={selected.score} label="Resume fit" />
-                    <p className="mt-2 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-white/45">Resume fit</p>
+                    <p className="mt-2 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-white/80">Resume fit</p>
                   </div>
                 </div>
               </div>
